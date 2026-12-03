@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Conditional Traps Demo</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.5; color: #333; }
+        .card { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        h2 { color: #d63384; font-size: 1.2rem; margin-top: 0; }
+        code { background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+        pre { background: #212529; color: #f8f9fa; padding: 15px; border-radius: 6px; overflow-x: auto; }
+        .output { font-weight: bold; margin-top: 10px; }
+        .trap { color: #dc3545; }
+        .safe { color: #198754; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Conditional Traps</h1>
+    <p>Demonstrating common pitfalls with JavaScript type coercion in <code>if/else</code> statements.</p>
+
+    <div class="card">
+        <h2>Trap 1: The Numeric Zero & Empty String</h2>
+        <p>Checking cart items count or discount amounts using loose evaluation.</p>
+        <pre><code>let cartCount = 0;
+if (cartCount) {
+    // Executed? No, because 0 is falsy!
+}
+
+let discountCode = "";
+if (discountCode) {
+    // Executed? No, because "" is falsy!
+}</code></pre>
+        <div class="output">Result: <span id="trap1-res" class="trap"></span></div>
+    </div>
+
+    <div class="card">
+        <h2>Trap 2: The Boolean String Trap</h2>
+        <p>API responses often return strings instead of native booleans.</p>
+        <pre><code>let apiFlag = "false"; // It's a non-empty string!
+if (apiFlag) {
+    // TRAP: This block runs because "false" is a truthy string!
+}</code></pre>
+        <div class="output">Result: <span id="trap2-res" class="trap"></span></div>
+    </div>
+
+    <div class="card">
+        <h2>Solution: Explicit Type Checking</h2>
+        <p>Always compare explicitly against expected types or values.</p>
+        <pre><code>let actualCount = 0;
+// Safe check:
+let isSafe = actualCount !== 0;</code></pre>
+        <div class="output">Result: <span id="safe-res" class="safe"></span></div>
+    </div>
+
+    <script>
+        // Trap 1
+        let cartCount = 0;
+        let trap1Result = (cartCount) ? "Wrong branch (Truthy)" : "Correct branch: 0 is Falsy";
+        document.getElementById('trap1-res').innerText = trap1Result;
+
+        // Trap 2
+        let apiFlag = "false";
+        let trap2Result = (apiFlag) ? "Wrong branch: 'false' string evaluated to TRUE!" : "Correct branch";
+        document.getElementById('trap2-res').innerText = trap2Result;
+
+        // Safe
+        let actualCount = 0;
+        let safeResult = (actualCount !== 0) ? "Has items" : "Cart is empty (Explicit check)";
+        document.getElementById('safe-res').innerText = safeResult;
+    </script>
+</body>
+</html>
